@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper folding lab</title>
+<style>body{max-width:44rem;padding:2rem;font:1.1rem/1.6 system-ui}button{font:inherit;margin:.3rem;padding:.25rem .6rem}button:focus-visible{outline:3px solid teal}dialog{max-width:23rem}</style>
+<main><h1>Paper folding lab</h1><p>Practice player. Nothing here is recorded outside this page.</p>
+<section id="panels"><h2>Inspect both folds</h2><button id="hint">Read instructions</button>
+<p><button data-fold="valley" aria-expanded="false" aria-controls="valley">Valley fold</button><span id="valley" hidden>Fold the paper toward you.</span></p>
+<p><button data-fold="mountain" aria-expanded="false" aria-controls="mountain">Mountain fold</button><span id="mountain" hidden>Fold the paper away from you.</span></p>
+<p role="status" id="count">0 of 2 inspected</p><button hidden>Next</button><button id="next" disabled>Next</button></section>
+<section id="review" hidden><h2>Review the finished shape</h2><p id="timer" role="status">Review time in progress</p><button id="explore">Explore optional notes</button><button id="finish" disabled>Finish</button></section>
+<section id="notes" hidden><h2>Optional notes</h2><p>A sharp crease helps the finished piece hold its shape.</p><button id="back">Return</button></section>
+<section id="done" hidden><h2>Lesson finished</h2><button id="exit">Exit to transcript</button></section>
+<section id="record" hidden><h2>Assigned version: paper folding</h2><output id="status">In progress</output></section></main>
+<dialog><h2>How to inspect</h2><p>Open each panel once. Closing a panel does not remove its credit.</p><button id="dismiss">Close</button></dialog>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const show = id => document.querySelectorAll('section').forEach(s => {s.hidden = s.id !== id});
+const visited = new Set();
+el('hint').onclick = () => document.querySelector('dialog').showModal();
+el('dismiss').onclick = () => document.querySelector('dialog').close();
+for (const button of document.querySelectorAll('[data-fold]')) button.onclick = () => {
+  const key = button.dataset.fold, opening = el(key).hidden;
+  el(key).hidden = !opening; button.setAttribute('aria-expanded', String(opening));
+  if (opening) visited.add(key);
+  el('count').textContent = `${visited.size} of 2 inspected`; el('next').disabled = visited.size !== 2;
+};
+el('next').onclick = () => {show('review'); setTimeout(() => {el('finish').disabled = false; el('timer').textContent = 'Review time complete'}, 1200)};
+el('explore').onclick = () => show('notes'); el('back').onclick = () => show('review');
+el('finish').onclick = () => show('done');
+el('exit').onclick = () => {show('record'); setTimeout(() => {el('status').textContent = 'Completed'}, 900)};
+</script></html>
